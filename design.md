@@ -113,9 +113,9 @@ are semantic feedback, not new brand accents. Use text/icons as well as color to
 communicate state. Check normal text at 4.5:1 and large text/essential boundaries
 at 3:1; decorative rules are not field borders.
 
-Public pages use a teal scrollbar thumb on paper. The dark composition pairs its
-muted blue-grey thumb with the navy canvas. Scrollable content inherits the same
-pair, and high-contrast mode uses the system palette.
+Public scrollbars use a warm grey thumb on paper and a slate grey thumb on navy.
+The track lets the underlying surface show through. Use the browser’s thin width
+for mouse and trackpad input and the system palette in high-contrast mode.
 
 ## Typography
 

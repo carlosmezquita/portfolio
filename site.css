@@ -4,16 +4,18 @@
 :root{--paper:#f5f4ef;--ink:#172329;--muted:#5b6466;--line:#d6d9d3;--blue:#073b5c;--serif:'Instrument Serif',Georgia,serif;--sans:'Instrument Sans',Arial,sans-serif;color:var(--ink);background:var(--paper);font-family:var(--sans);font-synthesis:none;color-scheme:light}
 @media (forced-colors: none) {
   :root {
-    --scroll-thumb: #146379;
-    --scroll-track: var(--paper);
-    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+    --scroll-thumb: #84867f;
+    scrollbar-color: var(--scroll-thumb) transparent;
   }
   :root:has(> body.direction-b) {
-    --scroll-thumb: #a4b4bd;
-    --scroll-track: #071421;
+    --scroll-thumb: #656e72;
+    background-color: #071421;
+  }
+  @media (pointer: fine) {
+    :where(*) { scrollbar-width: thin; }
   }
   @supports not (scrollbar-color: auto) {
-    ::-webkit-scrollbar, ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background-color: var(--scroll-track); }
+    ::-webkit-scrollbar, ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background-color: transparent; }
     ::-webkit-scrollbar-thumb { background-color: var(--scroll-thumb); border-radius: 2px; }
     .work-rail:is([data-more-left], [data-more-right]) > .work-cards::-webkit-scrollbar { display: none; }
   }
