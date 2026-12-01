@@ -165,7 +165,7 @@ state the reader needs to locate. Each figure exposes its source text.
 
 Long articles pair this reading column with a sticky **On this page** index on
 the right. Indentation follows the heading levels. A marine rule and semibold
-text identify the current section. Below 960px the index opens from a disclosure
+text identify the current section. Below 832px the index opens from a disclosure
 between the introduction and the first section. Keep code and informational
 callouts on sage, use sand for cautions, and retain native table alignment,
 footnote links and keyboard focus throughout the article.

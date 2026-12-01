@@ -48,7 +48,7 @@ function activateIndex() {
   const links = linkSections();
   const disclosure = index.querySelector('details');
   const list = disclosure.querySelector('ol');
-  const desktop = matchMedia('(min-width: 60rem)');
+  const desktop = matchMedia('(min-width: 52rem)');
   let active;
   let frame;
   let destination = -1;

@@ -54,10 +54,10 @@
 .article-index :is(summary, a):focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
 .project-article:has(> .article-index) :is(h2, h3, h4, h5, h6, .footnotes li[id], sup[id]) { scroll-margin-top: 4.5rem; }
 
-@media (min-width: 60rem) {
+@media (min-width: 52rem) {
   .article-layout.with-index {
     display: grid;
-    grid-template-columns: minmax(0, 54rem) minmax(12rem, 15rem);
+    grid-template-columns: minmax(0, 54rem) clamp(11rem, 20vw, 15rem);
     grid-template-areas: "article index";
     column-gap: clamp(2rem, 5vw, 5rem);
     justify-content: center;

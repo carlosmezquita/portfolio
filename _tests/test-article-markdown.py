@@ -71,9 +71,12 @@ def check_index(page):
     expect(duplicates.last).to_have_attribute("aria-current", "location")
     assert unquote(urlsplit(page.url).fragment) == "café-東京-1"
 
-    for width in (1440, 1024, 760, 390, 320):
+    for width in (1440, 1024, 943, 832, 831, 760, 390, 320):
         page.set_viewport_size({"width": width, "height": 800})
-        expect(index.locator("details")).to_have_js_property("open", width >= 960)
+        expect(index.locator("details")).to_have_js_property("open", width >= 832)
+        if width >= 832:
+            reading_column = page.locator(".project-article").bounding_box()
+            assert index.bounding_box()["x"] >= reading_column["x"] + reading_column["width"]
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (
             f"Page overflow at {width}px"
         )
