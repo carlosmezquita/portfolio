@@ -7,7 +7,6 @@
   min-width: 0;
   max-width: 54rem;
   margin-inline: auto;
-  border-top: 1px solid var(--line);
   padding-top: clamp(1.75rem, 4.8vw, 4.2rem);
   line-height: 1.75;
   overflow-wrap: anywhere;
@@ -30,8 +29,6 @@
 .project-article > :where(p, ul, ol, dl, blockquote) { max-width: 70ch; }
 .project-article > h2 {
   margin-top: clamp(2.5rem, 5.5vw, 4.4rem);
-  border-top: 1px solid var(--line);
-  padding-top: clamp(1.5rem, 3.1vw, 2.5rem);
   font: 400 clamp(2rem, 3.2vw, 2.7rem)/1.12 var(--serif);
   letter-spacing: -.025em;
   text-wrap: balance;
@@ -117,7 +114,6 @@
 .project-article caption { text-align: start; color: var(--muted); padding-block: .3rem .5rem; }
 .project-article :is(th, td) {
   padding: .55rem .85rem;
-  border-bottom: 1px solid var(--line);
   vertical-align: top;
   overflow-wrap: normal;
 }
@@ -192,7 +188,6 @@
   gap: .25rem 1rem;
   margin-inline: clamp(.9rem, 3vw, 1.6rem);
   padding-block: .8rem;
-  border-bottom: 1px solid var(--line);
   color: var(--blue);
   font: 600 1rem/1.4 var(--sans);
 }
@@ -211,7 +206,6 @@
 .article-diagram svg { display: block; margin-inline: auto; }
 .diagram-source {
   margin-inline: clamp(.9rem, 3vw, 1.6rem);
-  border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: .83rem;
 }

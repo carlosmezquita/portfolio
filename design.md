@@ -158,7 +158,10 @@ and generous vertical rhythm. They do not need another animated hero. Keep priva
 admin tables and controls governed by the admin guide, not homepage display type.
 
 Project articles use one reading column. Keep the Markdown title and lead together
-at the top. Wide diagrams, code and tables scroll inside that column on a phone.
+at the top. Separate sections with serif headings and whitespace. Use a horizontal
+rule in the prose when the author marks a thematic break in Markdown. Give tables
+a shaded header and use cell padding to separate rows.
+Wide diagrams, code and tables scroll inside that column on a phone.
 Frame diagrams with a fine rule and a descriptive caption. Use flat shapes, keep
 connector labels clear of the lines and reserve stronger fills for a component or
 state the reader needs to locate. Each figure exposes its source text.
