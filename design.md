@@ -163,6 +163,13 @@ Frame diagrams with a fine rule and a descriptive caption. Use flat shapes, keep
 connector labels clear of the lines and reserve stronger fills for a component or
 state the reader needs to locate. Each figure exposes its source text.
 
+Long articles pair this reading column with a sticky **On this page** index on
+the right. Indentation follows the heading levels. A marine rule and semibold
+text identify the current section. Below 960px the index opens from a disclosure
+between the introduction and the first section. Keep code and informational
+callouts on sage, use sand for cautions, and retain native table alignment,
+footnote links and keyboard focus throughout the article.
+
 ## Elevation & Depth
 
 Use whitespace, surface changes and 1px rules to establish hierarchy. No universal

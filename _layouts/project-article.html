@@ -7,10 +7,15 @@
   {% if page.description %}<meta name="description" content="{{ page.description | escape }}">{% endif %}
   <link rel="stylesheet" href="{{ '/site.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/projects/article.css' | relative_url }}">
+  <script type="module" src="{{ '/assets/article-markdown.js' | relative_url }}"></script>
+  {% unless page.section_index == false %}
+  <link rel="stylesheet" href="{{ '/projects/article-index.css' | relative_url }}">
+  <script type="module" src="{{ '/assets/article-index.js' | relative_url }}"></script>
+  {% endunless %}
   <script type="module" src="{{ '/assets/diagrams/render.js' | relative_url }}"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to article</a>
+  <a class="skip-link" href="#article-content">Skip to article</a>
   <header class="site-header wrap">
     <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="Carlos Mezquita, home">Carlos Mezquita</a>
     <nav aria-label="Portfolio">
@@ -18,9 +23,19 @@
     </nav>
   </header>
   <main id="main" class="article-page wrap">
-    <article class="project-article">
-      {{ content }}
-    </article>
+    <div class="article-layout">
+      <article class="project-article" id="article-content" tabindex="-1">
+        {{ content }}
+      </article>
+      {% unless page.section_index == false %}
+      <nav class="article-index" aria-label="On this page" hidden>
+        <details>
+          <summary>On this page</summary>
+          <ol></ol>
+        </details>
+      </nav>
+      {% endunless %}
+    </div>
     {% if page.project_article %}
     {% assign articles = site.pages | where: "project_article", true | sort: "title" %}
     {% capture siblings %}{% for item in articles %}{% if item.dir == page.dir and item.url != page.url %}
