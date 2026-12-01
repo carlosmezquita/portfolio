@@ -3,6 +3,22 @@ const fences = [...document.querySelectorAll('article.project-article pre')].fil
   pre.closest('.language-mermaid, .mermaid') || pre.querySelector('code.language-mermaid')
 );
 
+function scrollArticleOnDiagonalWheel(event) {
+  // A horizontal scrollport can consume a whole trackpad gesture for a few pixels of sideways drift.
+  const { deltaMode, deltaX, deltaY } = event;
+  if (!deltaX || Math.abs(deltaY) <= Math.abs(deltaX) || !event.cancelable || event.defaultPrevented ||
+      event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+
+  let distance = deltaY;
+  if (deltaMode === WheelEvent.DOM_DELTA_LINE) {
+    distance *= parseFloat(getComputedStyle(event.currentTarget).lineHeight);
+  } else if (deltaMode === WheelEvent.DOM_DELTA_PAGE) {
+    distance *= document.documentElement.clientHeight;
+  }
+  event.preventDefault();
+  window.scrollBy({ top: distance, behavior: 'instant' });
+}
+
 async function renderDiagrams() {
   const { default: mermaid } = await import('./mermaid-12.4.1/mermaid.esm.min.mjs');
   mermaid.initialize({
@@ -87,10 +103,12 @@ async function renderDiagrams() {
           viewport.tabIndex = 0;
           viewport.setAttribute('role', 'region');
           viewport.setAttribute('aria-label', name + ', scroll horizontally');
+          viewport.addEventListener('wheel', scrollArticleOnDiagonalWheel, { passive: false });
         } else {
           viewport.removeAttribute('tabindex');
           viewport.removeAttribute('role');
           viewport.removeAttribute('aria-label');
+          viewport.removeEventListener('wheel', scrollArticleOnDiagonalWheel);
         }
       };
       updateScroll();

@@ -199,10 +199,9 @@
 }
 .diagram-figure .article-diagram {
   max-width: 100%;
-  overflow-x: auto;
   padding-block: clamp(.85rem, 2.5vw, 1.7rem);
-  overscroll-behavior-x: contain;
 }
+.article-diagram[tabindex] { overflow-x: auto; }
 .article-diagram svg { display: block; margin-inline: auto; }
 .diagram-source {
   margin-inline: clamp(.9rem, 3vw, 1.6rem);

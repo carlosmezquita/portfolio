@@ -55,6 +55,41 @@ def check_markdown(article):
     disclosure.click()
 
 
+def check_diagram_scroll(page):
+    viewport = page.locator(".article-diagram")
+    for overflow in (False, True):
+        if overflow:
+            # Exercise the same rendered SVG in a column too narrow to fit it.
+            viewport.evaluate(
+                "el => el.style.maxWidth = (el.querySelector('svg').clientWidth / 3) + 'px'"
+            )
+            expect(viewport).to_have_attribute("tabindex", "0")
+        else:
+            assert viewport.evaluate("el => el.scrollWidth <= el.clientWidth")
+
+        for direction in (1, -1):
+            viewport.evaluate("el => el.scrollIntoView({block: 'center', behavior: 'instant'})")
+            viewport.hover()
+            start = page.evaluate("scrollY")
+            # Even slight horizontal drift used to consume the entire gesture.
+            page.mouse.wheel(2, direction * 100)
+            page.wait_for_function(
+                "([start, direction]) => (scrollY - start) * direction >= 50",
+                arg=[start, direction], timeout=3_000,
+            )
+
+    viewport.hover()
+    start = page.evaluate("scrollY")
+    viewport.evaluate("el => el.scrollLeft = 0")
+    page.mouse.wheel(60, 0)
+    expect(viewport).not_to_have_js_property("scrollLeft", 0)
+    assert page.evaluate("scrollY") == start
+    viewport.evaluate("el => el.scrollLeft = 0")
+    viewport.press("ArrowRight")
+    expect(viewport).not_to_have_js_property("scrollLeft", 0)
+    viewport.evaluate("el => el.style.removeProperty('max-width')")
+
+
 def check_index(page):
     index = page.locator(".article-index")
     links = index.locator("a")
@@ -99,6 +134,7 @@ def check_preview(url, channel):
         assert response and response.ok, f"Start the local Jekyll preview at {url}"
         article = page.locator("article.project-article")
         check_markdown(article)
+        check_diagram_scroll(page)
         check_index(page)
         assert not errors, errors
 
