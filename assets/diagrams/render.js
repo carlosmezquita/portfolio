@@ -11,16 +11,31 @@ async function renderDiagrams() {
     suppressErrorRendering: true,
     htmlLabels: false,
     theme: 'base',
+    flowchart: { look: 'classic', curve: 'linear', nodeSpacing: 12, rankSpacing: 42, padding: 8, minNodeWidth: 48 },
+    state: { minNodeWidth: 72 },
+    sequence: { mirrorActors: false, height: 52, actorMargin: 36 },
+    themeCSS: `
+      .edgeLabel .background { fill: #fbfbf7 !important; opacity: 1 !important; }
+      .edgeLabel text { font-size: 14px; }
+      .statediagram-state .label text { font-family: ui-monospace, Consolas, monospace; font-size: 15px; }
+      .messageText { paint-order: stroke; stroke: #fbfbf7; stroke-width: 4px; stroke-linejoin: round; }
+    `,
     themeVariables: {
       fontFamily: '"Instrument Sans", Arial, sans-serif',
       fontSize: '16px',
+      dropShadow: 'none',
+      nodeShadow: false,
+      useGradient: false,
       primaryColor: '#e9ece7',
       primaryTextColor: '#172329',
       primaryBorderColor: '#54717b',
       secondaryColor: '#f5f4ef',
       tertiaryColor: '#fbfbf7',
       lineColor: '#405a65',
-      edgeLabelBackground: '#f5f4ef',
+      edgeLabelBackground: '#fbfbf7',
+      stateBkg: '#e9ece7',
+      stateBorder: '#54717b',
+      stateLabelColor: '#172329',
       clusterBkg: '#fbfbf7',
       clusterBorder: '#7f8d87',
       actorBkg: '#e9ece7',
@@ -49,20 +64,37 @@ async function renderDiagrams() {
       const width = graphic.viewBox.baseVal.width;
       if (width > 0) {
         graphic.style.width = '100%';
-        graphic.style.maxWidth = Math.ceil(width) + 'px';
+        graphic.style.maxWidth = Math.ceil(width * 1.15) + 'px';
         graphic.style.minWidth = Math.ceil(width * 0.82) + 'px';
         graphic.style.height = 'auto';
       }
-      viewport.tabIndex = 0;
-      viewport.setAttribute('role', 'region');
-      viewport.setAttribute('aria-label', name);
-
+      const figure = document.createElement('figure');
+      figure.className = 'diagram-figure';
+      viewport.before(figure);
+      const caption = document.createElement('figcaption');
+      caption.textContent = name;
+      figure.append(caption, viewport);
       const details = document.createElement('details');
       details.className = 'diagram-source';
       const summary = document.createElement('summary');
       summary.textContent = 'Diagram source';
-      original.before(details);
+      figure.append(details);
       details.append(summary, original);
+
+      // Only the diagrams that can actually pan need a keyboard stop.
+      const updateScroll = () => {
+        if (viewport.scrollWidth > viewport.clientWidth + 1) {
+          viewport.tabIndex = 0;
+          viewport.setAttribute('role', 'region');
+          viewport.setAttribute('aria-label', name + ', scroll horizontally');
+        } else {
+          viewport.removeAttribute('tabindex');
+          viewport.removeAttribute('role');
+          viewport.removeAttribute('aria-label');
+        }
+      };
+      updateScroll();
+      new ResizeObserver(updateScroll).observe(viewport);
     } catch (error) {
       viewport.remove();
       console.warn('Could not render project diagram ' + (index + 1), error);

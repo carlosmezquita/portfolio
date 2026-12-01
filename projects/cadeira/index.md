@@ -10,39 +10,33 @@ I built the original Cadeira prototype with a team so restaurant staff could tak
 
 The React dashboard uses Vite. Bun handles HTTP and WebSockets, with Hono routing HTTP requests. Both applications import `@cadeira/shared` for wire schemas, booking-policy settings and dashboard routes. A transcript turn has the same fields whether a timer generated it in a sandbox or a live call produced it.
 
-The same dashboard connects to whichever of three server modes the deployment selects.
+The same dashboard works with whichever server mode the deployment selects.
+
+| `APP_MODE` | What the dashboard sees |
+| --- | --- |
+| `replay` | A seeded call that plays back from memory. |
+| `demo` | A separate in-memory restaurant for each visitor. |
+| `live` | A restaurant’s calls and bookings in PostgreSQL, accessed through a Better Auth staff session. |
+
+Opening the seeded call in replay starts playback. A developer can disconnect one tab and compare its transcript with a second tab that stayed online. In demo, the dashboard, API and socket share one origin. An HttpOnly cookie lets a visitor’s tabs share a restaurant. After 20 idle minutes the sandbox expires. At the default limit of 200 sessions, admitting a visitor evicts the least recently used one. Visitors can try a table conflict or change party size mid-call without placing a call, sending a message or loading provider secrets.
+
+In live mode, Twilio opens a bidirectional audio stream to Cadeira. Azure Speech transcribes the caller’s words and synthesises the reply. Through LangChain, the server asks OpenAI for a structured decision on each turn. The arrows show which component opens each connection.
 
 ```mermaid
+---
+config:
+  layout: dagre
+---
 flowchart TB
-    accTitle: Cadeira runtime modes
-    accDescr: The dashboard connects to one of three server modes. Replay and demo keep state in memory. Live connects external call and speech providers to the booking service and PostgreSQL.
-    web["Staff dashboard · React"]
-    subgraph server["Cadeira server · APP_MODE"]
-        replay["replay"]
-        demo["demo"]
-        live["live"]
-    end
-    fixture["Seeded call in memory"]
-    sandbox["Per-visitor sandbox in memory"]
-    pg[("PostgreSQL")]
-    phone["Twilio Media Streams"]
-    speech["Azure Speech"]
-    model["OpenAI via LangChain"]
-
-    web -->|"HTTP / WebSocket"| replay
-    web -->|"Single origin / session cookie"| demo
-    web -->|"Better Auth staff session"| live
-    replay --> fixture
-    demo -->|"Bounded LRU cache"| sandbox
-    phone <-->|"Call audio"| live
-    live <-->|"Recognition / synthesis"| speech
-    live <-->|"Structured turn decision"| model
-    live -->|"Calls, bookings and outbox"| pg
+    accTitle: Live call connections
+    accDescr: The staff dashboard and Twilio connect to the live Cadeira server. The server uses Azure Speech for recognition and synthesis, OpenAI for turn decisions, and PostgreSQL for transcripts, bookings and notices.
+    staff["Staff dashboard"] -->|"HTTP / WebSocket"| server["Cadeira server"]:::service
+    twilio["Twilio"] -->|"Media Streams"| server
+    server -->|"Speech SDK"| speech["Azure Speech"]
+    server -->|"LangChain"| model["OpenAI"]
+    server -->|"SQL"| db[("PostgreSQL")]
+    classDef service fill:#073b5c,stroke:#073b5c,color:#ffffff;
 ```
-
-In `APP_MODE=replay`, opening the seeded call starts playback. A developer can open a second tab, lose the connection in one and compare their transcripts. In `APP_MODE=demo`, the built dashboard, API and socket share one origin. An HttpOnly cookie gives each visitor a separate in-memory restaurant and lets their tabs share it. After 20 idle minutes the sandbox expires. At the default limit of 200 sessions, admitting a visitor evicts the least recently used one.
-
-The demo loads the synthetic server with secret loading disabled. Visitors can try a table conflict or a mid-call change of party size without placing a call or sending a message. The live path connects Twilio Media Streams to Azure Speech and uses LangChain’s OpenAI client to obtain a structured decision for each turn.
 
 ## When can the receptionist say “confirmed”?
 
@@ -89,26 +83,22 @@ Each live process groups watchers by organisation, team and call. During a sweep
 
 Creating a reservation and queuing an eligible guest notice use the same transaction. The outbox row captures the event, booking time, party size and permitted contact details. One database test makes the outbox reject the insert, then looks for the booking. Zero rows survive.
 
-Once the worker contacts a provider, there’s a different failure to account for. The provider might accept an approval email a moment before the worker crashes recording the result. An immediate retry could give the guest two approvals. Each worker claims a job under a lease. If the lease expires while a guest send still has its payload, the job becomes `unconfirmed`.
-
-The guest-message state machine gives that uncertainty a place to persist after the worker restarts.
+The worker takes a lease on a pending email and marks it `sending`. Suppose the provider accepts the approval, then the worker crashes before recording the result. An immediate retry could give the guest two approvals. An unknown provider outcome or an expired lease with the message payload intact moves the email to `unconfirmed`. Only a manager who checks the provider’s record can resolve it.
 
 ```mermaid
 stateDiagram-v2
-    accTitle: Reconciling an uncertain guest notification
-    accDescr: A worker claims a pending notice. If the send outcome is uncertain, a manager checks whether it was delivered before marking it delivered or returning it to the queue.
-    [*] --> pending
-    pending --> sending : worker claims lease
-    sending --> sent : provider reports sent
-    sending --> unconfirmed : provider outcome unknown
-    sending --> unconfirmed : lease expires with payload intact
-    unconfirmed --> delivered : manager verifies delivery
-    unconfirmed --> pending : manager verifies non-delivery
-    sent --> [*]
-    delivered --> [*]
+    direction TB
+    accTitle: Guest email delivery and manager review
+    accDescr: An email in sending becomes sent when the provider acknowledges the send, or unconfirmed when the outcome is unknown. A manager checks the provider record. Verified delivery moves the email to delivered. Verified non-delivery returns an eligible email to pending for another attempt.
+    sending --> sent : reported sent
+    sending --> unconfirmed : outcome unknown
+    unconfirmed --> delivered : [delivered]
+    unconfirmed --> pending : [not delivered]
+    classDef review fill:#e8e1d0,stroke:#665c42,color:#172329
+    class unconfirmed review
 ```
 
-**An unconfirmed approval blocks a later guest cancellation for that booking.** A manager can check the provider’s record and mark the approval delivered, or record non-delivery to release it for retry. The database test queues both messages and makes the provider adapter return an unknown outcome for the approval. After the manager marks the approval delivered, the next dispatch sends the cancellation. Until then the database keeps the approval on record and the delivery outcome open.
+**An unconfirmed approval blocks a later guest cancellation for that booking.** Confirmed delivery closes the approval. Confirmed non-delivery returns it to `pending` if the payload is still available and no later notice has already gone out or is in flight. In the database test, the provider adapter returns an unknown outcome for the approval. The queued cancellation waits until the manager marks the approval delivered, then goes out on the next dispatch.
 
 ## Who can read the call and the confirmation?
 

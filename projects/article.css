@@ -70,15 +70,44 @@
   tab-size: 2;
 }
 .project-article hr { border: 0; border-top: 1px solid var(--line); }
-.project-article .article-diagram {
+.project-article .diagram-figure {
+  margin-block: 1.75rem;
+  border: 1px solid var(--line);
+  background: #fbfbf7;
+}
+.diagram-figure > figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin-inline: clamp(.9rem, 3vw, 1.6rem);
+  padding-block: .8rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--blue);
+  font: 600 1rem/1.4 var(--sans);
+}
+.diagram-figure:has(.article-diagram[tabindex]) > figcaption::after {
+  content: "Scroll sideways";
+  color: var(--muted);
+  font-size: .76rem;
+  font-weight: 400;
+}
+.diagram-figure .article-diagram {
   max-width: 100%;
   overflow-x: auto;
-  padding-block: 1rem;
-  border-block: 1px solid var(--line);
+  padding-block: clamp(.85rem, 2.5vw, 1.7rem);
+  overscroll-behavior-x: contain;
 }
 .article-diagram svg { display: block; margin-inline: auto; }
-.article-diagram + details { margin-top: .4rem; font-size: .85rem; }
-.article-diagram + details summary { width: fit-content; min-height: 2.75rem; padding-block: .5rem; cursor: pointer; }
+.diagram-source {
+  margin-inline: clamp(.9rem, 3vw, 1.6rem);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .83rem;
+}
+.diagram-source summary { width: fit-content; min-height: 2.75rem; padding-block: .65rem; cursor: pointer; }
+.diagram-source pre { color: var(--ink); }
 .project-article :where(summary, [tabindex]):focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .article-footer {
   display: flex;
@@ -88,9 +117,14 @@
   border-top: 1px solid var(--line);
   font-size: .82rem;
 }
+@media (max-width: 32rem) {
+  .project-article .diagram-figure { margin-inline: -.5rem; max-width: none; }
+}
 @media print {
   .article-page { padding: 0; }
-  .article-footer, .article-diagram + details { display: none; }
+  .article-footer, .diagram-source { display: none; }
+  .diagram-figure > figcaption::after { display: none; }
+  .diagram-figure { break-inside: avoid; }
   .project-article { max-width: none; border: 0; padding: 0; }
   .project-article :where(h1, h2, h3) { break-after: avoid; }
   .project-article pre { white-space: pre-wrap; }

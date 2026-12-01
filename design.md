@@ -159,7 +159,9 @@ admin tables and controls governed by the admin guide, not homepage display type
 
 Project articles use one reading column. Keep the Markdown title and lead together
 at the top. Wide diagrams, code and tables scroll inside that column on a phone.
-Diagrams inherit the paper, ink, blue and sage palette and expose their source text.
+Frame diagrams with a fine rule and a descriptive caption. Use flat shapes, keep
+connector labels clear of the lines and reserve stronger fills for a component or
+state the reader needs to locate. Each figure exposes its source text.
 
 ## Elevation & Depth
 

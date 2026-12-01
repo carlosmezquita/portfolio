@@ -5,7 +5,7 @@ Add a Markdown file under `projects/` and start it with a single `# Title`. GitH
 - Use `projects/<project>/index.md` for the project's main article. Its URL is `/projects/<project>/`. A folder must have only one index source. When converting an existing hand-written page, replace its `index.html`.
 - Add `projects/<project>/notes.md` for another article at `/projects/<project>/notes.html`. Articles in the same folder link to one another. Every article also appears in the [project article index](./).
 - Keep images beside the article or in a subdirectory. For example, `![Dining room table plan](images/tables.png)` loads `images/tables.png` relative to the article. Link between Markdown sources using paths such as `[Booking notes](notes.md)`.
-- Use a fenced `mermaid` block for diagrams. The article loads the bundled renderer on demand. Each rendered diagram has a “Diagram source” disclosure. Plain fenced blocks remain code samples.
+- Use a fenced `mermaid` block for diagrams. Set `accTitle` for the visible figure caption and `accDescr` for its screen-reader description. The article loads the bundled renderer on demand and keeps the Markdown diagram available under “Diagram source”.
 
 ````markdown
 # How table holds work
