@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} | Carlos Mezquita</title>
+  {% if page.description %}<meta name="description" content="{{ page.description | escape }}">{% endif %}
+  <link rel="stylesheet" href="{{ '/site.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/projects/article.css' | relative_url }}">
+  <script type="module" src="{{ '/assets/diagrams/render.js' | relative_url }}"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to article</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="Carlos Mezquita, home">Carlos Mezquita</a>
+    <nav aria-label="Portfolio">
+      <a href="{{ '/' | relative_url }}#projects"><span aria-hidden="true">← </span>Selected work</a>
+    </nav>
+  </header>
+  <main id="main" class="article-page wrap">
+    <article class="project-article">
+      {{ content }}
+    </article>
+    {% if page.project_article %}
+    {% assign articles = site.pages | where: "project_article", true | sort: "title" %}
+    {% capture siblings %}{% for item in articles %}{% if item.dir == page.dir and item.url != page.url %}
+      <li><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></li>
+    {% endif %}{% endfor %}{% endcapture %}
+    {% assign siblings = siblings | strip %}
+    {% if siblings != empty %}
+    <nav class="article-related" aria-label="More articles in this project">
+      <h2>More in this project</h2>
+      <ul class="article-list">{{ siblings }}</ul>
+    </nav>
+    {% endif %}
+    {% endif %}
+  </main>
+  <footer class="article-footer wrap">
+    <a href="{{ '/projects/' | relative_url }}">All project articles</a>
+    <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

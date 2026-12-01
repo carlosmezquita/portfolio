@@ -14,11 +14,13 @@ The same dashboard connects to whichever of three server modes the deployment se
 
 ```mermaid
 flowchart TB
+    accTitle: Cadeira runtime modes
+    accDescr: The dashboard connects to one of three server modes. Replay and demo keep state in memory. Live connects external call and speech providers to the booking service and PostgreSQL.
     web["Staff dashboard · React"]
-    subgraph server["Cadeira · Bun / Hono"]
-        replay["APP_MODE=replay"]
-        demo["APP_MODE=demo"]
-        live["APP_MODE=live"]
+    subgraph server["Cadeira server · APP_MODE"]
+        replay["replay"]
+        demo["demo"]
+        live["live"]
     end
     fixture["Seeded call in memory"]
     sandbox["Per-visitor sandbox in memory"]
@@ -64,6 +66,8 @@ Consider one live call with three committed turns. Tab A last saw turn 1. Tab B 
 
 ```mermaid
 sequenceDiagram
+    accTitle: Two staff tabs catch up on one call
+    accDescr: One database read returns turns two and three. The hub checks each tab's access, then sends turns two and three to tab A and only turn three to tab B.
     participant A as Staff tab A
     participant B as Staff tab B
     participant H as Live transcript hub
@@ -91,6 +95,8 @@ The guest-message state machine gives that uncertainty a place to persist after 
 
 ```mermaid
 stateDiagram-v2
+    accTitle: Reconciling an uncertain guest notification
+    accDescr: A worker claims a pending notice. If the send outcome is uncertain, a manager checks whether it was delivered before marking it delivered or returning it to the queue.
     [*] --> pending
     pending --> sending : worker claims lease
     sending --> sent : provider reports sent

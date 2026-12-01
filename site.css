@@ -324,3 +324,5 @@ html.motion-paused .product-frame:is(:hover, :focus-visible) img,
 html.motion-paused .contact-submit button:hover:not(:disabled),
 html.motion-paused .contact-alternative:hover > [aria-hidden],
 html.motion-paused .contact-submit button:hover:not(:disabled) .contact-arrow { transform: none; }
+.project-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.25rem; margin-top: auto; }
+.article-index-link { display: inline-block; margin-top: 1.2rem; padding-block: .5rem; font-size: .85rem; }

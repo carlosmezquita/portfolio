@@ -1,6 +1,15 @@
+---
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {% assign origin = "https://carlosmezquita.dev" %}
   <url>
-    <loc>https://carlosmezquita.dev/</loc>
+    <loc>{{ origin }}/</loc>
   </url>
+  <url><loc>{{ origin }}/projects/</loc></url>
+  {% assign articles = site.pages | where: "project_article", true | sort: "url" %}
+  {% for item in articles %}
+  <url><loc>{{ origin }}{{ item.url | relative_url | xml_escape }}</loc></url>
+  {% endfor %}
 </urlset>

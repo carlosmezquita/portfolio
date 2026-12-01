@@ -157,6 +157,10 @@ New public text pages can use a narrower reading column, shared paper/ink/fonts
 and generous vertical rhythm. They do not need another animated hero. Keep private
 admin tables and controls governed by the admin guide, not homepage display type.
 
+Project articles use one reading column. Keep the Markdown title and lead together
+at the top. Wide diagrams, code and tables scroll inside that column on a phone.
+Diagrams inherit the paper, ink, blue and sage palette and expose their source text.
+
 ## Elevation & Depth
 
 Use whitespace, surface changes and 1px rules to establish hierarchy. No universal
