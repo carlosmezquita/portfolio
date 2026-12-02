@@ -143,12 +143,23 @@ def check_preview(url, channel):
         expect(plain.locator("article pre code.language-mermaid")).to_be_visible()
         expect(plain.locator("article .footnotes")).to_be_visible()
         for homepage in ("/", "/direction-b.html"):
-            for project in ("Snoojote", "Cadeira"):
+            for project, title in (
+                ("Snoojote", "Snoojote"), ("Cadeira", "Cadeira"),
+                ("Surfay", "One offshore swell, two different surf forecasts"),
+            ):
                 plain.goto(urljoin(url, homepage))
                 slug = project.lower()
                 plain.locator(f"#{slug}").get_by_role("link", name=f"Read more about {project}", exact=True).click()
                 expect(plain).to_have_url(urljoin(url, f"/projects/{slug}/"))
-                expect(plain.locator("article h1")).to_contain_text(project)
+                expect(plain.locator("article h1")).to_contain_text(title)
+
+        # The rendered code readers select must retain every multiplication operator.
+        plain.goto(urljoin(url, "/projects/surfay/"))
+        score = plain.locator("article pre code").filter(has_text="Math.pow(heightScore")
+        expect(score).to_contain_text(
+            "Math.pow(heightScore, 0.42) * Math.pow(periodScore, 0.24) * "
+            "Math.pow(exposure, 0.24) * Math.pow(consistency, 0.1)"
+        )
         browser.close()
 
 

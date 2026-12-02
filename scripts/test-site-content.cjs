@@ -38,14 +38,16 @@ test('both compositions preserve editable content and the fallback privacy notic
   for (const file of ['index.html', 'direction-b.html']) {
     const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
     for (const key of ['intro', 'contact']) assert(html.includes(`data-content="${key}"`));
-    for (const key of ['urbot_link', 'cadeira_link']) assert(html.includes(`data-content-link="${key}"`));
+    assert(html.includes('data-content-link="urbot_link"'));
+    assert(!html.includes('data-content-link="cadeira_link"'));
+    assert(!/Ask about Cadeira/i.test(html));
     assert(html.includes('id="contact-email-hint">Your email is only used to reply</p>'));
   }
 });
 
 test('Surfay links stay editable on the project page and dark composition', () => {
-  for (const file of ['projects/surfay/index.html', 'direction-b.html']) {
-    const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
-    for (const key of ['surfay_code', 'surfay_notes']) assert(html.includes(`data-content-link="${key}"`));
+  for (const file of ['projects/surfay/index.md', 'direction-b.html']) {
+    const source = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+    for (const key of ['surfay_code', 'surfay_notes']) assert(source.includes(`data-content-link="${key}"`));
   }
 });
