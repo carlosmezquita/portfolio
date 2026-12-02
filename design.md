@@ -84,7 +84,7 @@ history, rather than additional design documents.
 ### What gives this design its character
 
 The hero is the expressive moment. Below it, typography, whitespace and project
-evidence do the work. Surfay, Urbot and CadeiraAI share a card layout, with a
+evidence do the work. Surfay, Urbot, CadeiraAI and Snoojote share a card layout, with a
 distinct illustrated composition for each project.
 
 The token block gives reusable reference values, not a replacement stylesheet.
@@ -261,21 +261,21 @@ Touch, reduced motion and the footer’s pause setting use the still composition
 Give the illustration a text alternative and preserve keyboard focus for the
 project links. The dark review composition retains its map screenshot and attribution.
 
-When the Selected work content area is at least 960px wide, show all three
-project cards in one row with art above copy and links aligned at the bottom.
-From 600px viewport width, use a horizontal snap rail if all three cards do
-not fit, with accessible previous/next buttons and a paper-colored edge fade
+Place Snoojote after CadeiraAI at the end of Selected work. Keep the cards in one row with art above
+copy and links aligned at the bottom. From 600px viewport width, use a
+horizontal snap rail when the cards overflow, with accessible previous/next buttons and a paper-colored edge fade
 where cards are clipped. Hide the native scrollbar when these controls are active.
-Below 600px, use a swipe rail with a glimpse of neighboring cards and three
-labeled pagination dots in place of arrows. Snap interior cards to the center
+Below 600px, use a swipe rail with a glimpse of neighboring cards and one
+labeled pagination dot per project. Snap interior cards to the center
 and the end cards to their corresponding edges. The active pill follows scroll
 progress. Use smooth scrolling for controls when motion is enabled and discrete
 dot positions when motion is reduced or paused. Urbot and CadeiraAI use the same card
 structure as Surfay, with a concise description and a contact link. Their grainy SVG posters use distinct palettes
 and outlined Fraunces lettering in Surfay’s ink color. Urbot shows a flat city
 skyline with a highlighted building and light drafting marks. CadeiraAI’s receiver eases
-with the cursor above a still table setting. Both cards share the footer motion
-control and respect reduced motion.
+with the cursor above a still table setting. On Snoojote’s poster, the orange-hatted
+mascot follows the pointer beside a fixed wordmark. All cards share the footer
+motion control and respect reduced motion.
 
 ### Background
 

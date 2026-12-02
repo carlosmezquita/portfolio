@@ -143,10 +143,12 @@ def check_preview(url, channel):
         expect(plain.locator("article pre code.language-mermaid")).to_be_visible()
         expect(plain.locator("article .footnotes")).to_be_visible()
         for homepage in ("/", "/direction-b.html"):
-            plain.goto(urljoin(url, homepage))
-            plain.locator("#cadeira").get_by_role("link", name="Read more about Cadeira", exact=True).click()
-            expect(plain).to_have_url(urljoin(url, "/projects/cadeira/"))
-            expect(plain.locator("article h1")).to_contain_text("Cadeira")
+            for project in ("Snoojote", "Cadeira"):
+                plain.goto(urljoin(url, homepage))
+                slug = project.lower()
+                plain.locator(f"#{slug}").get_by_role("link", name=f"Read more about {project}", exact=True).click()
+                expect(plain).to_have_url(urljoin(url, f"/projects/{slug}/"))
+                expect(plain.locator("article h1")).to_contain_text(project)
         browser.close()
 
 
