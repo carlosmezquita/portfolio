@@ -1,0 +1,3 @@
+# Docker serves the article sampler locally. GitHub Pages uses _config.yml alone.
+include:
+  - _examples

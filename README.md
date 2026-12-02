@@ -2,11 +2,11 @@
 
 [Visit the portfolio](https://carlosmezquita.dev)
 
-A concise overview of my software work, Denodo experience, education and contact details. Surfay’s card links to a project page with its repository, engineering notes and live map. Urbot and Cadeira have brief summaries and contact links.
+A concise overview of my software work, Denodo experience, education and contact details. Surfay links to its project page, Urbot to an enquiry, and Cadeira to its engineering case study.
 
 ## Implementation
 
-Static HTML, CSS and small scripts for navigation, motion and contact. No build step or font CDN is required. The contact form uses Cloudflare Turnstile and a separate Worker. Instrument Sans and Instrument Serif are self-hosted; their licences are in `fonts/`.
+The homepage uses static HTML and CSS. GitHub Pages turns project Markdown into static articles and an article index. Pages with Mermaid diagrams load the renderer from this repository. The contact form uses Cloudflare Turnstile and a separate Worker. Instrument Sans and Instrument Serif are self-hosted, with licences in `fonts/`.
 
 - `index.html`: content, navigation and metadata.
 - `direction-b.html`: alternative split composition for design review.
@@ -30,16 +30,16 @@ Static HTML, CSS and small scripts for navigation, motion and contact. No build 
 - `site-content.js`: loads published plain-text content overrides, retaining static content on failure.
 - `Carlos-Mezquita-CV.pdf`: downloadable public CV.
 - `scripts/build_cv.py`: rebuilds the public CV from the editable Word source in the same directory.
-- `projects/<name>/index.html`: redirects old case-study URLs to their summaries, with a visible fallback link.
+- `projects/`: Markdown articles, their images and the article index. See the [authoring guide](projects/AUTHORING.md) to add a page.
 - `CNAME`: existing custom domain for GitHub Pages.
 
 ## Preview
 
 ```sh
-python3 -m http.server 8000 --bind 0.0.0.0
+docker compose up
 ```
 
-Open `http://localhost:8000`. To rebuild the CV, install LibreOffice Writer and Instrument Sans, then run `python3 scripts/build_cv.py`.
+Open [the local portfolio](http://127.0.0.1:4327/) or [Cadeira's article](http://127.0.0.1:4327/projects/cadeira/). The first run downloads the GitHub Pages image. Refresh after saving an article to see the rebuilt page. Use `docker compose down` to stop. To rebuild the CV, install LibreOffice Writer and Instrument Sans, then run `python3 scripts/build_cv.py`.
 
 ## Updating content
 
@@ -67,7 +67,7 @@ The public contact alias is `hello@carlosmezquita.dev`, forwarded by Cloudflare 
 
 The homepage states interest in full-stack and AI product engineering roles at London startups and opportunities across the EU, while keeping Portsmouth as the current location. It includes `ProfilePage` / `Person` JSON-LD with the public alias and the existing GitHub/LinkedIn profiles. The role-preference paragraph is static, so the admin's intro override cannot remove it.
 
-`robots.txt` allows public crawling and declares search and AI-input use, without choosing a training policy. `sitemap.xml` lists the canonical homepage only; the alternative composition has `noindex, follow` and the old project URLs remain redirect stubs. See [agent discovery rollout](docs/agent-discovery.md) for review and post-merge checks. This uses the existing static hosting with no new service, paid plan, or runtime dependency.
+`robots.txt` allows public crawling and declares search and AI-input use. The sitemap lists the canonical homepage, the article index and the generated project articles. The alternative composition has `noindex, follow`. See [agent discovery rollout](docs/agent-discovery.md) for review and post-merge checks.
 
 ## Contact form
 

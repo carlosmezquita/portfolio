@@ -113,6 +113,10 @@ are semantic feedback, not new brand accents. Use text/icons as well as color to
 communicate state. Check normal text at 4.5:1 and large text/essential boundaries
 at 3:1; decorative rules are not field borders.
 
+Public scrollbars use a warm grey thumb on paper and a slate grey thumb on navy.
+The track lets the underlying surface show through. Use the browser’s thin width
+for mouse and trackpad input and the system palette in high-contrast mode.
+
 ## Typography
 
 Self-host **Instrument Serif 400** for expressive titles and **Instrument Sans
@@ -156,6 +160,22 @@ Keep `minmax(0, …)`/`min-width:0` where needed so long content cannot widen th
 New public text pages can use a narrower reading column, shared paper/ink/fonts
 and generous vertical rhythm. They do not need another animated hero. Keep private
 admin tables and controls governed by the admin guide, not homepage display type.
+
+Project articles use one reading column. Keep the Markdown title and lead together
+at the top. Separate sections with serif headings and whitespace. Use a horizontal
+rule in the prose when the author marks a thematic break in Markdown. Give tables
+a shaded header and use cell padding to separate rows.
+Wide diagrams, code and tables scroll inside that column on a phone.
+Frame diagrams with a fine rule and a descriptive caption. Use flat shapes, keep
+connector labels clear of the lines and reserve stronger fills for a component or
+state the reader needs to locate. Each figure exposes its source text.
+
+Long articles pair this reading column with a sticky **On this page** index on
+the right. Indentation follows the heading levels. A marine rule and semibold
+text identify the current section. Below 832px the index opens from a disclosure
+between the introduction and the first section. Keep code and informational
+callouts on sage, use sand for cautions, and retain native table alignment,
+footnote links and keyboard focus throughout the article.
 
 ## Elevation & Depth
 

@@ -1,0 +1,2 @@
+# Preserve the official generated browser modules byte for byte.
+*.mjs -text -diff linguist-vendored

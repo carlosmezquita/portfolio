@@ -1,0 +1,11 @@
+name: portfolio-articles
+services:
+  preview:
+    image: ghcr.io/actions/jekyll-build-pages:v1.0.13
+    working_dir: /site
+    entrypoint: ["jekyll"]
+    command: ["serve", "--config", "/site/_config.yml,/site/_config.preview.yml", "--source", "/site", "--destination", "/tmp/portfolio", "--host", "0.0.0.0", "--force_polling"]
+    ports:
+      - "127.0.0.1:4327:4000"
+    volumes:
+      - .:/site:ro

@@ -51,8 +51,10 @@ root npm install/build step. Do not use Sites for this project.
 From the repository root:
 
 ```sh
-python3 -m http.server 8000 --bind 0.0.0.0
+docker compose up
 ```
+
+Open `http://127.0.0.1:4327/`. Project Markdown, article lists and relative asset paths are built by Jekyll. See `projects/AUTHORING.md`.
 
 Run checks relevant to the change:
 

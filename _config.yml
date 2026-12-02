@@ -1,0 +1,25 @@
+url: https://carlosmezquita.dev
+baseurl: ""
+title: Carlos Mezquita
+description: Software engineering projects and case studies by Carlos Mezquita.
+markdown: kramdown
+kramdown:
+  input: GFM
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-titles-from-headings
+  - jekyll-relative-links
+titles_from_headings:
+  strip_title: false
+defaults:
+  - scope:
+      path: "projects/**/*.md"
+      type: pages
+    values:
+      layout: project-article
+      project_article: true
+exclude:
+  - compose.yaml
+  - projects/AUTHORING.md
+  - node_modules
+  - vendor
