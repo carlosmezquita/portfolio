@@ -249,8 +249,8 @@ brand continuity, not copying their dark palettes or assuming conversion gains.
 
 Surfay’s full 900:523 SVG poster and short summary share one bordered card.
 Use a headline, one sentence and a **Read more** link. The link opens the
-dedicated project page, which holds the technical details, repository and live
-map links, and experimental-scoring note while the longer article is prepared.
+Surfay case study, which explains the forecast model and links to the live
+map and source code.
 Keep the full poster visible and use Surfay as its only lettering. The poster
 adapts the app’s [Golden hour palette](https://github.com/carlosmezquita/surfay/blob/main/src/index.css) and Fraunces wordmark.
 
@@ -270,7 +270,8 @@ labeled pagination dot per project. Snap interior cards to the center
 and the end cards to their corresponding edges. The active pill follows scroll
 progress. Use smooth scrolling for controls when motion is enabled and discrete
 dot positions when motion is reduced or paused. Urbot and CadeiraAI use the same card
-structure as Surfay, with a concise description and a contact link. Their grainy SVG posters use distinct palettes
+structure as Surfay, with a concise description. Urbot links to contact and
+CadeiraAI links to its case study. Their grainy SVG posters use distinct palettes
 and outlined Fraunces lettering in Surfay’s ink color. Urbot shows a flat city
 skyline with a highlighted building and light drafting marks. CadeiraAI’s receiver eases
 with the cursor above a still table setting. On Snoojote’s poster, the orange-hatted
