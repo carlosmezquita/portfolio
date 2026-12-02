@@ -4,7 +4,7 @@ Two callers can agree to the same table, but Cadeira’s receptionist can only c
 
 I built the original Cadeira prototype with a team so restaurant staff could take phone bookings and follow calls from a dashboard. I later consolidated both applications into a strict TypeScript monorepo and added a keyless demo. In it, you can disconnect a staff tab halfway through a call and watch it recover the missing turns.
 
-<!-- Team attribution before publication: [TEAMMATES] -->
+{% comment %}Team attribution: [TEAMMATES]{% endcomment %}
 
 ## One dashboard, three ways to run it
 
@@ -123,6 +123,6 @@ bun install
 bun run dev
 ```
 
-Open the seeded call in two tabs and follow the same conversation. [Local calls dashboard](http://127.0.0.1:3000/dashboard/calls)
+Once the server is running, open `http://127.0.0.1:3000/dashboard/calls` in two tabs and follow the same seeded call.
 
-<!-- Publication links, when available: [Live Sandbox URL] · [GitHub Repo URL] -->
+{% comment %}Publication links, when available: [Live Sandbox URL] · [GitHub Repo URL]{% endcomment %}

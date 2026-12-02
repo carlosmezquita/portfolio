@@ -5,7 +5,7 @@ Use `--channel chrome` for installed Chrome, or install Playwright's Chromium.
 """
 
 import argparse
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -142,6 +142,11 @@ def check_preview(url, channel):
         plain.goto(url)
         expect(plain.locator("article pre code.language-mermaid")).to_be_visible()
         expect(plain.locator("article .footnotes")).to_be_visible()
+        for homepage in ("/", "/direction-b.html"):
+            plain.goto(urljoin(url, homepage))
+            plain.locator("#cadeira").get_by_role("link", name="Read more about Cadeira", exact=True).click()
+            expect(plain).to_have_url(urljoin(url, "/projects/cadeira/"))
+            expect(plain.locator("article h1")).to_contain_text("Cadeira")
         browser.close()
 
 
