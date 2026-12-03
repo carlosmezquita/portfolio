@@ -1,8 +1,8 @@
 # Aggregate traffic implementation
 
-The owner selected aggregate statistics without visitor/session identifiers. The existing owner-protected dashboard now includes traffic/engagement alongside actions for 7, 30 and 90 UTC days. See [research](analytics-research.md) for project comparisons and legal scope. New collection requires deployment; historical traffic is not backfilled.
+The portfolio records aggregate traffic and engagement statistics without visitor or session identifiers. The owner-protected dashboard displays traffic and engagement alongside action totals for 7, 30 and 90 UTC days. See [research](analytics-research.md) for project comparisons and privacy scope.
 
-The owner subsequently chose to retain Cloudflare Web Analytics as a complement. `performance-analytics.js` loads the official manual beacon for Web Vitals/network timing using the same `portfolioAnalytics.page()` privacy gate. Automatic injection stays disabled. Cloudflare and custom traffic counts may overlap or differ and must not be added together. The custom D1 report is the action/engagement record; Cloudflare supplies richer performance diagnostics.
+Cloudflare Web Analytics runs as a complement: `performance-analytics.js` loads the official manual beacon for Web Vitals and network timing using the same `portfolioAnalytics.page()` privacy gate, with automatic injection disabled. Cloudflare and custom traffic counts may overlap or differ and should not be added together; the custom D1 report is the action/engagement record while Cloudflare supplies performance diagnostics.
 
 ## Measurements
 

@@ -1,78 +1,71 @@
-# Carlos Mezquita's portfolio
+# Carlos Mezquita — Portfolio
 
-[Visit the portfolio](https://carlosmezquita.dev)
+Source code for [carlosmezquita.dev](https://carlosmezquita.dev): a static engineering portfolio with Markdown case studies, self-hosted assets, a Turnstile-verified contact Worker, privacy-first aggregate analytics, and a Cloudflare Access-protected admin dashboard.
 
-A concise overview of my software work, Denodo experience, education and contact details. Surfay links to its project page, Urbot to an enquiry, and Cadeira to its engineering case study.
+## Architecture
 
-## Implementation
+- **Public site (GitHub Pages + Jekyll):** Static HTML, CSS, and vanilla JavaScript with no frontend framework or build bundler. Project case studies in `projects/` are authored in Markdown and rendered with self-hosted Mermaid diagrams, KaTeX-compatible math, and a live section index. Instrument Sans and Instrument Serif are self-hosted in `fonts/`.
+- **Contact backend (`contact-worker/`):** Zero-dependency Cloudflare Worker validating JSON submissions, verifying Cloudflare Turnstile server-side, rate-limiting per IP, and forwarding via Cloudflare Email Routing while keeping private destination addresses and secrets out of public source.
+- **Aggregate analytics & live content (`analytics-worker/`):** Cloudflare Worker + D1 storing bounded daily marginal counters (no cookies, sessions, or visitor identifiers; honours GPC/DNT and explicit opt-out on `/privacy.html`) plus validated plain-text content overrides.
+- **Private admin (`dashboard-worker/`):** Cloudflare Access-protected dashboard verifying signed RS256 JWTs (`jose`) before serving traffic/action reports, the contact inbox, and the content editor.
 
-The homepage uses static HTML and CSS. GitHub Pages turns project Markdown into static articles and an article index. Pages with Mermaid diagrams load the renderer from this repository. The contact form uses Cloudflare Turnstile and a separate Worker. Instrument Sans and Instrument Serif are self-hosted, with licences in `fonts/`.
+## Repository layout
 
-- `index.html`: content, navigation and metadata.
-- `direction-b.html`: alternative split composition for design review.
-- `img/identity-field.jpg`: original supplied blue/teal identity artwork.
-- `img/carlos-mezquita.jpg`: optimized profile crop of Carlos's supplied photograph.
-- `img/social-card-v2.png`: current shared-link poster with the original artwork, name and role, without a portrait; the previous `social-card.png` remains available for cached links.
-- `scripts/build_social_card.py`: rebuilds that 1200×630 image using the checked-in assets/fonts; requires `fonttools[woff]` and Inkscape.
-- `site.css`: responsive warm editorial layout, dark alternative, focus states and print styles.
-- `img/surfay-banner.svg`: illustrated Surfay poster on the homepage, with a separate rider layer for cursor motion.
-- `design.md`: canonical visual contract, tokens, component patterns and motion/responsive rules.
-- `AGENTS.md`: agent entry point, source map, design workflow and relevant checks.
-- `docs/evidence-review.md`: claim review, LinkedIn inconsistencies and remaining publication gates.
-- `hero-motion.js`: lava-lamp-inspired blue/teal field with cursor attraction and touch springs, pause/play, reduced-motion fallback and offscreen/tab suspension.
-- `site.js`: maps old `#project/<name>` links to the current project anchors.
-- `contact.js`: contact-form submission, verification lifecycle and accessible feedback.
-- `contact-worker/`: Cloudflare email endpoint; recipient and Turnstile secret live in Worker secrets.
-- `analytics-worker/`: bounded aggregate traffic/engagement and action counters, plus the public text/link endpoint. See [analytics research](docs/analytics-research.md) and [rollout](docs/analytics-implementation.md).
-- `privacy.html`, `privacy.js`, `privacy.css`: public analytics notice and explicit browser opt-out.
-- `performance-analytics.js`: manually loads Cloudflare's complementary Web Vitals beacon using the same privacy preference; automatic injection stays off.
-- `dashboard-worker/`: private statistics, contact inbox and text/link editor protected by Cloudflare Access.
-- `site-content.js`: loads published plain-text content overrides, retaining static content on failure.
-- `Carlos-Mezquita-CV.pdf`: downloadable public CV.
-- `scripts/build_cv.py`: rebuilds the public CV from the editable Word source in the same directory.
-- `projects/`: Markdown articles, their images and the article index. See the [authoring guide](projects/AUTHORING.md) to add a page.
-- `CNAME`: existing custom domain for GitHub Pages.
+| Path | Purpose |
+| --- | --- |
+| `index.html`, `site.css`, `site.js` | Public homepage, warm editorial styling, and legacy `#project/*` redirect handling |
+| `hero-motion.js`, `img/identity-field.jpg` | Interactive blue/teal hero field with pointer/touch springs and reduced-motion fallback |
+| `projects/` | Engineering case studies ([Cadeira](projects/cadeira/index.md), [Snoojote](projects/snoojote/index.md), [Surfay](projects/surfay/index.md)), article index, and [authoring guide](projects/AUTHORING.md) |
+| `privacy.html`, `privacy.css`, `privacy.js` | Public analytics notice and explicit browser opt-out |
+| `contact.js`, `contact-worker/` | Contact form UI and Cloudflare Worker email endpoint ([docs](docs/contact.md)) |
+| `analytics.js`, `performance-analytics.js`, `analytics-worker/` | Privacy-gated event/traffic telemetry and D1 migrations ([docs](docs/analytics-implementation.md)) |
+| `site-content.js`, `dashboard-worker/` | Static-fallback content loader and Cloudflare Access admin panel ([docs](docs/admin.md)) |
+| `assets/`, `fonts/`, `img/` | Article scripts, vendored Mermaid renderer, self-hosted fonts, and page imagery |
+| `scripts/`, `_tests/` | CV and social-card generators, privacy checks, Node/SQLite test suite, and Playwright article test |
+| `design.md`, `AGENTS.md` | Visual design contract and repository working guidelines |
+| `direction-b.html` | Review-only alternative dark composition (`noindex, follow`) |
 
-## Preview
+## Local preview
 
 ```sh
 docker compose up
 ```
 
-Open [the local portfolio](http://127.0.0.1:4327/) or [Cadeira's article](http://127.0.0.1:4327/projects/cadeira/). The first run downloads the GitHub Pages image. Refresh after saving an article to see the rebuilt page. Use `docker compose down` to stop. To rebuild the CV, install LibreOffice Writer and Instrument Sans, then run `python3 scripts/build_cv.py`.
+Open `http://127.0.0.1:4327/` (or `/projects/cadeira/`, `/projects/snoojote/`, `/projects/surfay/`). Use `docker compose down` to stop.
 
-## Updating content
+Optional asset rebuilds:
 
-Keep role dates, project status, ownership and degree completion accurate. Use concrete descriptions and evidence links. Do not add unverified outcomes, forecast accuracy claims or links to unverified deployments. The CV is a public summary: keep personal addresses, phone numbers and private project details out of it.
+- **CV (`Carlos-Mezquita-CV.pdf`):** Install LibreOffice Writer and Instrument Sans, then run `python3 scripts/build_cv.py`.
+- **Social card (`img/social-card-v2.png`):** Install `fonttools[woff]` and Inkscape, then run `python3 scripts/build_social_card.py`.
 
-Old case studies and diagrams were removed in the first simplification pass. Their earlier versions remain in Git history. Any future case study should earn its space with a real product image, specific decisions and shareable evidence.
+## Verification
 
-## Before publishing
+Requires Node.js 22+ (uses the built-in `node:test` runner and `node:sqlite` for real D1/SQLite migration and query tests).
 
-Check the desktop and mobile layouts, keyboard focus, downloadable CV, contact links and old project URLs. Verify any new external evidence link before adding it. Submit changes through a pull request; review before merging to the GitHub Pages publishing branch.
+```sh
+# Install admin Worker test dependency (jose)
+npm ci --prefix dashboard-worker
 
-## Design review preview
+# Public contact privacy guard and hero motion checks
+node scripts/check-public-contact.cjs
+node scripts/test-hero-motion.cjs
 
-Use the local server above to review the layout. The contact form requires an approved HTTPS frontend origin and the configured Cloudflare backend. Use the Cloudflare review page for live form checks; downloaded HTML files cannot submit.
+# Full Node test suite (contact, analytics, traffic, site content, motion, admin auth)
+node --test scripts/test-*.cjs scripts/test-*.mjs dashboard-worker/test/*.mjs
+```
 
-## Interaction checks
+To verify rendered Markdown articles, Mermaid diagrams, and responsive layout in a real browser (with `docker compose up` running):
 
-Run `node scripts/test-hero-motion.cjs` for event and spring behaviour checks. On a phone, tap to nudge the field or sweep sideways to stir; vertical scrolling and pinch zoom remain browser gestures. Physical-device review is still required before production.
+```sh
+python3 _tests/test-article-markdown.py
+```
 
-## Public contact policy
+## Documentation
 
-The public contact alias is `hello@carlosmezquita.dev`, forwarded by Cloudflare Email Routing to the existing verified private inbox. The homepage publishes the alias as text and a mail link; the contact form and footer LinkedIn link remain available. Personal inbox addresses must stay out of public source, pages, CV and previews. Only the exact `mailto:hello@carlosmezquita.dev` link is allowed by `node scripts/check-public-contact.cjs`; recipient query strings and other mail links are rejected. Replies may come from Carlos's personal Gmail address, as requested; no separate sending service is configured.
-
-## Search and agent discovery
-
-The homepage states interest in full-stack and AI product engineering roles at London startups and opportunities across the EU, while keeping Portsmouth as the current location. It includes `ProfilePage` / `Person` JSON-LD with the public alias and the existing GitHub/LinkedIn profiles. The role-preference paragraph is static, so the admin's intro override cannot remove it.
-
-`robots.txt` allows public crawling and declares search and AI-input use. The sitemap lists the canonical homepage, the article index and the generated project articles. The alternative composition has `noindex, follow`. See [agent discovery rollout](docs/agent-discovery.md) for review and post-merge checks.
-
-## Contact form
-
-The site stays on GitHub Pages; the form posts JSON to a separate Cloudflare Worker. See [contact setup](docs/contact.md) for configuration, privacy, limits and validation. Run `node --test scripts/test-contact.mjs scripts/test-contact-ui.cjs` for server and client interaction checks.
-
-## Private admin
-
-Open the [portfolio admin](https://admin.carlosmezquita.dev/) using the configured owner's Cloudflare login. It shows action statistics, manages new/read/archived contact requests, and edits intro/contact copy and project links. See [admin setup](docs/admin.md) for deployment, security, retention and free-plan limits. The editor's frontend loader must be published through the normal reviewed GitHub Pages PR.
+- [Contact form & Worker security](docs/contact.md)
+- [Event analytics & D1 schema](docs/analytics.md)
+- [Aggregate traffic implementation](docs/analytics-implementation.md)
+- [Analytics architecture & privacy research](docs/analytics-research.md)
+- [Private admin & Access controls](docs/admin.md)
+- [Search & agent discovery](docs/agent-discovery.md)
+- [Project article authoring](projects/AUTHORING.md)
