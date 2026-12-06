@@ -6,9 +6,7 @@ The new aggregate traffic extension adds page views, source categories, device/b
 
 Open the [private portfolio admin](https://admin.carlosmezquita.dev/) and sign in with the configured owner Cloudflare account. Statistics provides 7, 30 and 90 day totals, a daily chart and a breakdown by action, target and page. No SQL is required. Requests and Site content are described in [admin.md](admin.md).
 
-For optional SQL access, in the CadeiraAI Cloudflare account, open **Storage & databases → D1 → portfolio-events → Console**.
-
-[Open the portfolio-events database](https://dash.cloudflare.com/1db26bf02a050c742294458d1adc328b/workers/d1/databases/3a9e1416-6515-431b-95d1-3d4e54a31dca).
+For optional SQL access, open the `portfolio-events` D1 console in Cloudflare (**Storage & databases → D1 → portfolio-events → Console**).
 
 Last 30 calendar days, by action, target and page:
 
@@ -77,7 +75,3 @@ node scripts/check-public-contact.cjs
 ```
 
 Tests use Node 22+ with its built-in SQLite module and no runtime npm dependencies. SQL aggregation, daily cap and retention are exercised against a real SQLite database. HTTP validation, click classification, first-input counting, privacy signals, rejected success spoofing and failure isolation are also covered.
-
-Setup validation on 22 October 2026: all 34 tests passed, both Workers passed Wrangler build checks, the collector and cleanup schedule were deployed, and the contact Worker retained its verified-recipient restriction and both secret bindings. Live collector checks returned 403 for an unapproved origin, 400 for a forged success, 204 for preflight and 202 for both an opted-out request and a valid event. The D1 report contained exactly one event, confirming the opt-out did not add a count. That one `cv_download` on `/direction-b.html` is a setup smoke-test count, not a visitor download. Contact configuration returned only its sitekey, and invalid Turnstile verification still returned 403 without sending email. Successful-send counting is covered by mocked email delivery tests; no new live enquiry was sent during this setup.
-
-The analytics frontend PR has been merged. The separate admin PR adds the public content loader and editable-link tracking; publishing that PR is required for admin text/link edits to appear on the portfolio. The dashboard and private inbox backend are deployed separately.

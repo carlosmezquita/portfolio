@@ -19,6 +19,14 @@ defaults:
       layout: project-article
       project_article: true
 exclude:
+  - AGENTS.md
+  - README.md
+  - design.md
+  - docs
+  - scripts
+  - analytics-worker
+  - contact-worker
+  - dashboard-worker
   - compose.yaml
   - projects/AUTHORING.md
   - node_modules

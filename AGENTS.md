@@ -23,7 +23,7 @@ composition. A functional change is not a reason to redesign the surrounding pag
 | Editable public content | `site-content.js`, `analytics-worker/content.mjs`; preserve static fallbacks and `data-content` hooks |
 | Analytics | `analytics.js`, `performance-analytics.js`, `analytics-worker/`; see `docs/analytics-implementation.md` |
 | Private admin | `dashboard-worker/`; read its `PRODUCT.md` and `DESIGN.md` before admin UI changes |
-| Claims and CV | `docs/evidence-review.md`, `scripts/build_cv.py`, `Carlos-Mezquita-CV.pdf` |
+| Claims and CV | `scripts/build_cv.py`, `Carlos-Mezquita-CV.pdf` |
 
 Keep public-site design rules and useful research references in the root
 `design.md`. Add new public-page patterns there rather than creating another
@@ -82,7 +82,6 @@ not a fabricated visual test or a new test suite.
 
 - Keep claims specific and evidenced: prototype status, degree in progress and
   accurate role dates. Do not invent metrics, customer results or product imagery.
-  Historical evidence notes are dated; reconcile them with newer verified changes.
 - `hello@carlosmezquita.dev` is the approved public alias. Keep the private delivery
   address and credentials out of pages, PDFs, previews, logs and repository files.
   Preserve server validation, Turnstile verification and restricted email delivery.

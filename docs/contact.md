@@ -23,7 +23,7 @@ The managed widget is registered for the two production hostnames, named review 
 
 The sender domain must have Cloudflare Email Routing configured. Sending only to a verified destination is free on Workers Free and Paid. No email acknowledgement is sent to visitors; the page shows confirmation. Worker execution remains subject to the account's plan and usage limits. This implementation requires no paid plan upgrade.
 
-The owner confirmed on 22 October 2026 that this must stay free and that on-page confirmation is preferred for now. Do not enable a paid sending plan or add visitor acknowledgement emails. The success message confirms submission to the inbox and explains that Carlos will reply personally using the supplied email address.
+The contact flow stays on the free tier with on-page confirmation rather than visitor acknowledgement emails. The success message confirms submission to the inbox and explains that Carlos will reply personally using the supplied email address.
 
 ## Request handling
 
@@ -51,13 +51,9 @@ node scripts/check-public-contact.cjs
 node scripts/test-hero-motion.cjs
 ```
 
-Server tests cover fixed-recipient delivery, UTF-8 MIME/Reply-To, replay rejection, action/hostname checks, provider failures, header injection, body size, rate limits, origin restrictions, private configuration and error redaction. They mock external services and do not establish production delivery by themselves.
-
-The follow-up security/autofill changes pass all 21 server/client tests, including malformed JSON/UTF-8, wrong field types, malformed address parts, inert script/header-like prose, label/autofill/hint associations and inline length errors. Public-contact privacy and hero-motion checks also pass. These changes have not been deployed or checked with a live email submission; the earlier live results below apply to the preceding revision.
+Server tests cover fixed-recipient delivery, UTF-8 MIME/Reply-To, replay rejection, action/hostname checks, provider failures, header injection, body size, rate limits, origin restrictions, private configuration, error redaction, malformed inputs, and form accessibility/autofill associations. They mock external services and do not establish production delivery by themselves.
 
 For a live check, open the approved review page, complete verification if requested, submit one labelled test message, verify acceptance and receipt in the owner's inbox, then confirm replay rejection with the redeemed token. Never substitute a production verification bypass for this check.
-
-Setup checks on 22 October 2026: the sender domain's Email Routing is ready, the owner destination is verified, the Worker and widget are configured, the approved-origin configuration request returns 200, an unapproved origin returns 403, and an invalid token returns 403. The prepared test was successfully submitted in the review browser and the resulting email was confirmed in the owner’s inbox. Production-token replay remains unverified; replay rejection is covered by the mocked server tests. The form was inspected at desktop width and in 320 px / 390 px browser frames with no horizontal overflow; inputs keep 16 px type and the action target is 54 px tall. Keyboard navigation from name to email to message and the visible focus outline were checked. Physical-device review remains outstanding.
 
 References: [Email pricing](https://developers.cloudflare.com/email-service/platform/pricing/), [send bindings](https://developers.cloudflare.com/email-service/configuration/send-bindings/), [Siteverify](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/), [rate limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/).
 
