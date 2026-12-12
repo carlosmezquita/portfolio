@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
-import worker, { wantsMarkdown } from './discovery.mjs';
+import worker, { formatMarkdown, wantsMarkdown } from './discovery.mjs';
 
 const origin = 'https://carlosmezquita.dev';
 const get = (path, init) => worker.fetch(new Request(new URL(path, origin), init));
@@ -67,4 +67,9 @@ test('WebMCP registers at load and resumes after back/forward navigation', async
   assert.ok(tools[0].options.signal.aborted);
   events.pageshow({ persisted: true });
   assert.equal(tools.length, 2);
+});
+
+test('Markdown strips layout indentation and preserves code indentation', () => {
+  const html = '    [Read more ](https://example.org/)  \n  \n\n\n```\n`if (x &lt; y) {\n  run();\n}`\n```';
+  assert.equal(formatMarkdown(html), '[Read more](https://example.org/)\n\n```\nif (x < y) {\n  run();\n}\n```\n');
 });
