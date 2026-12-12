@@ -174,6 +174,7 @@ export function wantsMarkdown(accept = '') {
 
 // Convert the published page, never the visitor's live DOM or input values.
 async function markdown(response, url) {
+  url.search = '';
   const rewrite = new HTMLRewriter();
   for (const selector of ['head', 'script', 'style', 'svg', 'form', 'button', 'noscript', '[hidden]', '[aria-hidden="true"]']) {
     rewrite.on(selector, { element(el) { el.remove(); } });
@@ -182,6 +183,7 @@ async function markdown(response, url) {
     rewrite.on(tag, { element(el) {
       let before = '\n\n', after = '\n\n';
       if (tag.startsWith('h')) before += '#'.repeat(Number(tag[1])) + ' ';
+      if (tag === 'br') { before = ' '; after = ''; }
       if (tag === 'li') { before = '\n- '; after = '\n'; }
       if (tag === 'strong') before = after = '**';
       if (tag === 'code') before = after = '`';
@@ -199,9 +201,19 @@ async function markdown(response, url) {
     } });
   }
   const body = await rewrite.transform(response).text();
-  return body.replace(/<[^>]*>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+  return formatMarkdown(body);
+}
+
+export function formatMarkdown(body) {
+  const text = body.replace(/<[^>]*>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&')
-    .replace(/\n[ \t]+\n/g, '\n\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+    .replace(/&nbsp;/g, ' ');
+  // HTML indentation becomes code in Markdown. Keep whitespace only inside fences.
+  return text.split('```').map((part, index) => {
+    if (index % 2) return part.replace(/^\n`([\s\S]*)`\n$/, '\n$1\n');
+    return part.replace(/^[ \t]+|[ \t]+$/gm, '').replace(/ +\]\(/g, '](')
+      .replace(/\n{3,}/g, '\n\n');
+  }).join('```').trim() + '\n';
 }
 
 export default {
